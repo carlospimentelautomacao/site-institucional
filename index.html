@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+  Site institucional — Carlos Pimentel Automação
+  Uma página só, HTML e CSS. Zero JavaScript, zero biblioteca, zero fonte externa.
+
+  ATENÇÃO, quem for editar: o texto desta página é fixo e vem de um documento
+  fora deste repositório. Não troque frase aqui sem consultar o README.
+
+  Lembre que tudo neste arquivo, comentário incluído, é servido ao navegador
+  de quem visita. Comente COMO as coisas funcionam; o porquê estratégico
+  fica no documento interno.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    Open Graph. Isto é o que o WhatsApp lê para montar o cartão de previsão
+    do link. Sem estas tags, quem recebe vê só um link cru.
+    Regras que importam:
+      - a URL da imagem precisa ser ABSOLUTA (https://...), não relativa;
+      - a imagem precisa ser leve (esta tem ~35 KB) e 1200x630;
+      - estas tags ficam no começo do <head> porque alguns robôs leem
+        só os primeiros KB do arquivo.
+    O WhatsApp guarda o cartão em cache. Se você trocar a imagem depois
+    de publicar, veja o README (seção "Preview do link no WhatsApp").
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Carlos Pimentel Automação">
+  <meta property="og:url" content="https://carlospimentelautomacao.com.br/">
+  <meta property="og:title" content="O que sua equipe faz na mão, eu transformo em sistema.">
+  <meta property="og:description" content="Automação, sistemas e sites sob medida para empresas de Maceió. Você é dono do que eu construo.">
+  <meta property="og:image" content="https://carlospimentelautomacao.com.br/imagens/og-imagem.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cartão da marca Carlos Pimentel Automação, com o logotipo e o domínio do site">
+
+  <!-- Usado por X/Twitter e por alguns agregadores. Custa duas linhas. -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Carlos Pimentel Automação | Automação, sistemas e sites em Maceió — AL</title>
+  <meta name="description" content="Automação, sistemas e sites sob medida para empresas de Maceió. Você é dono do que eu construo.">
+  <link rel="canonical" href="https://carlospimentelautomacao.com.br/">
+
+  <!--
+    color-scheme travado em claro: impede o modo escuro automático de alguns
+    navegadores de celular de inverter as cores e quebrar o contraste da marca.
+  -->
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0055FF">
+
+  <link rel="icon" href="imagens/favicon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="imagens/icone-apple.png">
+
+  <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+<!--
+  Atalho para quem navega por teclado ou leitor de tela: pula o cabeçalho
+  e vai direto ao conteúdo. Fica invisível até receber foco.
+-->
+<a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ================= Bloco 0 — topo fixo ================= -->
+<header class="topo">
+  <div class="faixa topo__interno">
+    <img class="topo__logo"
+         src="imagens/logo.png"
+         width="512" height="143"
+         alt="Carlos Pimentel Automação">
+
+    <a class="botao botao--azul topo__acao"
+       href="https://wa.me/5582991836775?text=Ol%C3%A1%2C%20Carlos.%20Vim%20pelo%20site%20e%20queria%20entender%20melhor%20o%20que%20voc%C3%AA%20faz."
+       target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ================= Bloco 1 — promessa ================= -->
+  <section class="promessa">
+    <div class="faixa">
+      <h1 class="promessa__titulo">O que sua equipe faz na mão, eu transformo em sistema.</h1>
+
+      <p class="promessa__subtitulo">Automação, sistemas e sites sob medida para empresas de Maceió. Você é dono do que eu construo.</p>
+
+      <p class="promessa__botao">
+        <a class="botao botao--azul botao--grande"
+           href="https://wa.me/5582991836775?text=Ol%C3%A1%2C%20Carlos.%20Vim%20pelo%20site%20e%20queria%20entender%20melhor%20o%20que%20voc%C3%AA%20faz."
+           target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </p>
+
+      <p class="promessa__apoio">Atendimento remoto. Reunião presencial em Maceió — AL.</p>
+    </div>
+  </section>
+
+  <!-- ================= Bloco 2 — o problema ================= -->
+  <section class="secao secao--cinza" aria-labelledby="titulo-problema">
+    <div class="faixa">
+      <h2 id="titulo-problema">Como isso costuma aparecer</h2>
+
+      <!--
+        Este bloco começa direto nos quatro itens, sem parágrafo de abertura.
+        É decisão de texto registrada no documento de mensagem, não descuido.
+        Não acrescente abertura aqui por conta própria.
+      -->
+      <ul class="lista-situacoes">
+        <li><strong>Uma tarefa que se repete toda semana, sempre igual, sempre na mão.</strong> Alguém copia dado de um sistema para outro, monta o mesmo relatório, confere a mesma lista. Funciona — e consome uma pessoa.</li>
+        <li><strong>O controle mora numa planilha que uma pessoa entende.</strong> Quando ela está de férias ou sai da empresa, o controle sai junto.</li>
+        <li><strong>O cliente entra em contato e o atendimento depende de quem está na hora.</strong> O que é respondido, com que rapidez e com que informação muda conforme a pessoa.</li>
+        <li><strong>A empresa não tem onde ser encontrada, ou tem algo que não representa o que ela é hoje.</strong> O site, quando existe, tem anos e ninguém na empresa sabe quem mexe nele.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Bloco 3 — o que eu faço ================= -->
+  <section class="secao" aria-labelledby="titulo-servicos">
+    <div class="faixa">
+      <h2 id="titulo-servicos">O que eu faço</h2>
+
+      <div class="servicos">
+        <article class="servico">
+          <h3>Automações internas</h3>
+          <p>Tarefa manual e repetitiva que passa a rodar sozinha, com registro do que aconteceu.</p>
+        </article>
+
+        <article class="servico">
+          <h3>Sistemas web sob medida</h3>
+          <p>Um sistema construído para o processo da sua empresa, no lugar da planilha ou do controle improvisado.</p>
+        </article>
+
+        <article class="servico">
+          <h3>Sites</h3>
+          <p>Site institucional que carrega rápido, funciona no celular e diz com clareza o que a empresa faz.</p>
+        </article>
+
+        <article class="servico">
+          <h3>Funis de venda</h3>
+          <p>O caminho entre o primeiro contato e a venda, organizado para que nada dependa de alguém lembrar.</p>
+        </article>
+      </div>
+
+      <div class="prosa">
+        <p>Na prática esses quatro se misturam. O que define o formato é o processo que precisa parar de rodar na mão — não o nome do serviço.</p>
+        <p>O que eu não faço: aplicativo de celular publicado em loja.</p>
+        <p>E uma regra que vale para todo projeto que toca um sistema que sua empresa já usa: <strong>o prazo conta do acesso liberado, não da assinatura.</strong> Enquanto a credencial não estiver na mão, o relógio não começa — para nenhum dos dois lados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Bloco 4 — como eu trabalho ================= -->
+  <!--
+    Fundo grafite de propósito: é o bloco que recebe o maior peso visual
+    da rolagem. A classe .secao--escura já redefine a cor do anel de foco
+    para branco — ver estilo.css.
+  -->
+  <section class="secao secao--escura" aria-labelledby="titulo-metodo">
+    <div class="faixa">
+      <h2 id="titulo-metodo">Como eu trabalho</h2>
+
+      <p class="secao__abertura">Não tenho como te mostrar o resultado do seu projeto antes de fazer. O que posso mostrar é exatamente como ele acontece — e você conferir cada etapa enquanto acontece.</p>
+
+      <ol class="etapas">
+        <li><strong>Diagnóstico antes de proposta.</strong> Eu olho o processo funcionando antes de dizer o que dá para fazer. Se não houver nada que valha a pena automatizar, eu digo isso — sai mais barato para nós dois.</li>
+        <li><strong>Proposta com escopo escrito e pesquisa de mercado dentro.</strong> O que está incluído, o que não está, e as fontes de preço que usei, com link e data. Você confere.</li>
+        <li><strong>Você é dono do que eu construo.</strong> Código em repositório seu, documentação em português, e as credenciais dos sistemas da sua empresa em nome dela — o acesso que eu tenho é revogável por você a qualquer momento. Se um dia trocar de fornecedor, leva tudo.</li>
+        <li><strong>Dado de terceiro tem regra antes da primeira linha de código.</strong> Quem é controlador, quem é operador e por quanto tempo o dado fica — escrito e acordado antes, não no fim do contrato.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= Bloco 5 — como eu construo ================= -->
+  <!-- Único bloco da página onde vocabulário técnico é liberado. -->
+  <section class="secao" aria-labelledby="titulo-construcao">
+    <div class="faixa">
+      <h2 id="titulo-construcao">Como eu construo</h2>
+
+      <div class="prosa">
+        <p>Código escrito para o seu processo. Python no backend e nas automações, TypeScript no front, Postgres como banco. A hospedagem é dimensionada projeto a projeto e o custo dela é declarado na proposta.</p>
+        <p>Integração com o sistema que sua empresa já usa é possível quando ele oferece API, quando o acesso pode ser liberado e quando o volume de consultas cabe no limite contratado. Os três precisam ser verdade, e confirmar isso é a primeira etapa paga do projeto — não dá para afirmar de fora que um sistema de terceiro vai responder do jeito que se precisa.</p>
+        <p>Você recebe o código em repositório seu, com documentação em português. Se um dia trocar de fornecedor, o que foi construído vai junto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Bloco 6 — quem faz ================= -->
+  <section class="secao secao--cinza" aria-labelledby="titulo-quem">
+    <div class="faixa">
+      <h2 id="titulo-quem">Quem faz</h2>
+
+      <div class="quem">
+        <img class="quem__foto"
+             src="imagens/carlos-pimentel.jpg"
+             width="900" height="900"
+             loading="lazy" decoding="async"
+             alt="Carlos Pimentel">
+
+        <div class="quem__texto prosa">
+          <p>Carlos Pimentel, desenvolvedor. Atuo com CNPJ próprio — quem conversa com você na primeira reunião é quem responde pelo projeto do começo ao fim, inclusive depois da entrega, dentro do contrato de manutenção.</p>
+          <p>O trabalho do dia a dia é remoto. Reunião presencial em Maceió — AL.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Bloco 7 — chamada final ================= -->
+  <!--
+    Sem <h2> de propósito: não existe título definido para este bloco, e
+    inventar um seria escrever texto novo. A hierarquia de cabeçalho da
+    página continua correta sem ele (h1 seguido de h2, sem pulo de nível).
+  -->
+  <section class="secao secao--azul chamada-final">
+    <div class="faixa">
+      <p class="chamada-final__destaque">Se tem um processo da sua empresa rodando na mão e você quer saber se dá para virar sistema, me chame. A primeira conversa é para entender o processo, dura cerca de 20 minutos, não tem custo e não gera compromisso.</p>
+
+      <p class="chamada-final__apoio">Confirmar a fundo o sistema que sua empresa já usa — se ele responde, com que limite e sob qual acesso — é a primeira etapa paga do projeto, e não sai dessa conversa.</p>
+
+      <p class="chamada-final__botao">
+        <a class="botao botao--branco botao--grande"
+           href="https://wa.me/5582991836775?text=Ol%C3%A1%2C%20Carlos.%20Vim%20pelo%20site%20e%20queria%20entender%20melhor%20o%20que%20voc%C3%AA%20faz."
+           target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= Bloco 8 — rodapé cadastral ================= -->
+<!--
+  Bloco cadastral. Razão social, CNPJ e contato precisam ficar em TEXTO,
+  nunca dentro de imagem — é assim que a verificação de empresa da Meta lê.
+  A localização desta página é apenas "Maceió — AL". Não acrescente endereço.
+-->
+<footer class="rodape">
+  <div class="faixa">
+    <img class="rodape__logo"
+         src="imagens/logo-negativo.png"
+         width="512" height="143"
+         loading="lazy" decoding="async"
+         alt="">
+
+    <address class="rodape__cadastro">
+      <p class="rodape__marca">Carlos Pimentel Automação</p>
+      <p>65.872.028 CARLOS FABIANO BEZERRA PIMENTEL</p>
+      <p>CNPJ 65.872.028/0001-64</p>
+    </address>
+
+    <address class="rodape__contato">
+      <p>Maceió — AL, Brasil</p>
+      <p><a href="mailto:contato@carlospimentelautomacao.com.br">contato@carlospimentelautomacao.com.br</a></p>
+      <p>WhatsApp: <a href="https://wa.me/5582991836775" target="_blank" rel="noopener">+55 82 99183-6775</a></p>
+    </address>
+
+    <p class="rodape__direitos">© 2026 Carlos Pimentel Automação</p>
+  </div>
+</footer>
+
+</body>
+</html>

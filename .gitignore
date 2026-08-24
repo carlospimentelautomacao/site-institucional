@@ -1,0 +1,18 @@
+# Segredo nunca entra em commit. Este site especificamente não usa nenhuma
+# credencial — mas a regra vale para todo repositório da casa, e é mais barato
+# a linha já estar aqui do que alguém lembrar dela na pressa.
+.env
+.env.*
+!.env.example
+
+# Lixo que o Windows e o macOS criam sozinhos dentro das pastas
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configuração pessoal de editor — é do seu computador, não do projeto
+.vscode/
+.idea/
+
+# Caso algum dia entre alguma ferramenta de linha de comando no projeto
+node_modules/

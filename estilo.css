@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Carlos Pimentel Automação — site institucional
+   CSS único, escrito para ser lido e editado à mão.
+
+   Ordem do arquivo (mantenha, é o que faz achar as coisas rápido):
+     1. Variáveis de cor e medida
+     2. Reajuste de base do navegador
+     3. Peças reaproveitadas (faixa, botão, prosa)
+     4. Cada bloco da página, na ordem em que aparece
+     5. Telas grandes (a única @media do arquivo)
+
+   Escrito em mobile-first: o que está fora da @media vale para celular,
+   e a @media lá no fim só ACRESCENTA o que muda em tela grande.
+   A maior parte de quem abre esta página chega por link de WhatsApp,
+   no celular — então o celular é o caso normal, não a exceção.
+   ========================================================================== */
+
+
+/* ============ 1. Variáveis ============ */
+
+:root {
+  /* As duas cores vieram medidas do arquivo do logotipo, não escolhidas
+     no olho: #0055FF e #282828 são os pixels do próprio logo. */
+  --azul:         #0055FF;
+  --azul-fundo:   #0044CC;   /* só para o estado de mouse em cima */
+  --azul-claro:   #6699FF;   /* clareado do azul da marca, só sobre fundo escuro */
+  --grafite:      #282828;
+  --grafite-suave:#3A3A3A;   /* borda e separador dentro de fundo escuro */
+  --branco:       #FFFFFF;
+  --cinza-fundo:  #F4F5F7;
+  --cinza-borda:  #E2E5EA;
+
+  --texto:        #282828;
+  --texto-suave:  #56585C;
+
+  /* Cor do anel de foco do teclado. Os blocos de fundo escuro e de fundo
+     azul redefinem esta variável para branco mais abaixo — é assim que o
+     foco continua visível em qualquer parte da página. */
+  --cor-foco:     #282828;
+
+  --largura-faixa: 64rem;
+  --raio:          8px;
+}
+
+/* Por que existe --azul-claro: o azul da marca sobre o grafite dá contraste
+   de 2,6:1 — ilegível e reprovado em acessibilidade. O mesmo azul clareado
+   dá 5,3:1 sobre grafite e passa. Regra prática: azul da marca só sobre
+   fundo claro; azul claro só sobre fundo escuro. Nunca troque os dois. */
+
+
+/* ============ 2. Base ============ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Impede o âncora "#conteudo" de parar embaixo do cabeçalho fixo. */
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--texto);
+  /* Nenhuma fonte baixada da internet: usa a fonte que o aparelho já tem.
+     Isso corta uma requisição de rede e elimina o texto piscando na hora
+     de carregar. A página inteira pesa menos que um único arquivo de fonte. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;   /* 17px */
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;   /* peso alto para conversar com o logotipo, que é pesado */
+}
+
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a { color: var(--azul); }
+
+/* Anel de foco. :focus-visible só aparece para quem navega por teclado —
+   não polui o clique de mouse. Se você trocar por :focus, o anel passa a
+   aparecer em todo clique e o site fica com cara de quebrado. */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.pular-para-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--grafite);
+  color: var(--branco);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pular-para-conteudo:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+
+/* ============ 3. Peças reaproveitadas ============ */
+
+/* Toda seção usa a mesma faixa: limita a largura do texto e dá o respiro
+   lateral. Se você mudar o respiro, mude aqui e vale para a página toda. */
+.faixa {
+  width: 100%;
+  max-width: var(--largura-faixa);
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  /* 48px é o alvo mínimo confortável para o dedo. Não reduza. */
+  min-height: 48px;
+  border-radius: var(--raio);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.botao--azul {
+  background: var(--azul);
+  color: var(--branco);
+}
+.botao--azul:hover { background: var(--azul-fundo); }
+
+.botao--branco {
+  background: var(--branco);
+  color: var(--azul);
+}
+.botao--branco:hover { background: #E8EEFF; }
+
+.botao--grande {
+  padding: 1rem 2rem;
+  font-size: 1.0625rem;
+}
+
+/* Bloco de parágrafos corridos. A largura curta é de propósito:
+   linha muito longa cansa e o olho perde a volta. */
+.prosa {
+  max-width: 38rem;
+}
+.prosa p { margin-bottom: 1.15rem; }
+
+.secao {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.secao h2 {
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  margin-bottom: 1.75rem;
+}
+
+.secao--cinza {
+  background: var(--cinza-fundo);
+}
+
+.secao--escura {
+  background: var(--grafite);
+  color: var(--branco);
+  --cor-foco: var(--branco);   /* o anel de foco preto sumiria aqui */
+}
+
+.secao--azul {
+  background: var(--azul);
+  color: var(--branco);
+  --cor-foco: var(--branco);
+}
+
+.secao__abertura {
+  max-width: 38rem;
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+
+/* ============ 4. Blocos, na ordem da página ============ */
+
+/* --- Bloco 0: topo fixo --- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--branco);
+  border-bottom: 1px solid var(--cinza-borda);
+}
+.topo__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.topo__logo {
+  /* width:auto é obrigatório: o HTML declara width="512" height="143" para
+     o navegador reservar o espaço certo antes da imagem baixar (evita o
+     pulo de layout). Aqui a altura manda e a largura acompanha. */
+  width: auto;
+  height: 32px;
+}
+.topo__acao {
+  padding: 0.7rem 0.9rem;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* --- Bloco 1: promessa --- */
+.promessa {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.promessa__titulo {
+  /* clamp = mínimo, ideal, máximo. O ideal acompanha a largura da tela,
+     então o título nunca fica minúsculo no celular nem gigante no monitor,
+     e não precisa de nenhuma regra de tamanho na @media. */
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.08;
+  max-width: 20ch;
+}
+.promessa__subtitulo {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  color: var(--texto-suave);
+}
+.promessa__botao {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.promessa__apoio {
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+
+/* --- Bloco 2: como isso costuma aparecer --- */
+.lista-situacoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+.lista-situacoes li {
+  max-width: 40rem;
+  padding-left: 1.25rem;
+  /* Traço azul no lugar do marcador redondo: marca a lista sem ruído. */
+  border-left: 3px solid var(--azul);
+}
+.lista-situacoes strong { display: block; }
+
+/* --- Bloco 3: o que eu faço --- */
+.servicos {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.servico {
+  background: var(--cinza-fundo);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+}
+.servico h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 0.5rem;
+}
+.servico p {
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+
+/* --- Bloco 4: como eu trabalho --- */
+.etapas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: etapa;   /* zera o contador antes de começar */
+  display: grid;
+  gap: 1.75rem;
+  max-width: 42rem;
+}
+.etapas li {
+  counter-increment: etapa;
+  position: relative;
+  padding-left: 2.75rem;
+}
+.etapas li::before {
+  /* O número vem do CSS, não do HTML: assim dá para reordenar ou remover
+     uma etapa sem renumerar nada na mão. */
+  content: counter(etapa);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--azul-claro);
+}
+.etapas strong { display: block; }
+
+/* --- Bloco 6: quem faz --- */
+.quem {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+.quem__foto {
+  width: 100%;
+  max-width: 260px;
+  border-radius: var(--raio);
+}
+
+/* --- Bloco extra de conteúdo corrido --- */
+/* Classe pronta para um bloco novo entrar entre o método e o "Quem faz"
+   sem precisar escrever CSS nenhum. Ver o README, seção "Acrescentar um
+   bloco novo". */
+.caso {
+  max-width: 40rem;
+}
+
+/* --- Bloco 7: chamada final --- */
+.chamada-final__destaque {
+  max-width: 40rem;
+  font-size: clamp(1.25rem, 4.5vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+.chamada-final__apoio {
+  max-width: 38rem;
+  font-size: 0.9375rem;
+  /* Branco com transparência sobre o azul continua bem acima do mínimo
+     de contraste; serve só para separar hierarquia do texto de cima. */
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 2rem;
+}
+
+/* --- Bloco 8: rodapé cadastral --- */
+.rodape {
+  background: var(--grafite);
+  color: var(--branco);
+  --cor-foco: var(--branco);
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  font-size: 0.9375rem;
+}
+.rodape__logo {
+  width: auto;
+  height: 34px;
+  margin-bottom: 2rem;
+}
+.rodape address {
+  font-style: normal;   /* <address> vem em itálico por padrão do navegador */
+  margin-bottom: 1.5rem;
+}
+.rodape p { margin: 0 0 0.35rem; }
+.rodape__marca { font-weight: 700; }
+.rodape__contato { line-height: 1.9; }
+.rodape a {
+  color: var(--azul-claro);
+  /* O e-mail é longo. Sem isto ele estoura a lateral em tela de 320px. */
+  overflow-wrap: anywhere;
+  /* inline-block + padding é o que dá altura clicável ao link. Como texto
+     puro ele ficava com 20px de alvo — dá erro de toque no celular. */
+  display: inline-block;
+  padding: 0.2rem 0;
+}
+.rodape__direitos {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--grafite-suave);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+}
+
+
+/* ============ 5. Telas grandes ============ */
+/*
+   Um único ponto de virada, em 48rem (≈768px). Um site de uma página não
+   precisa de mais. Tudo aqui é acréscimo: se você apagar esta @media
+   inteira, a página continua funcionando — só fica em coluna única.
+*/
+@media (min-width: 48rem) {
+
+  .faixa {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .secao {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .topo__logo { height: 38px; }
+  .topo__acao {
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .promessa {
+    padding-top: 6rem;
+    padding-bottom: 5.5rem;
+  }
+
+  /* Duas colunas fixas, não auto-fit. São quatro serviços: em duas colunas
+     eles fecham 2x2. Com auto-fit a tela larga abria três colunas e sobrava
+     uma caixa órfã na segunda linha, que lê como erro de montagem. */
+  .servicos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .servico { padding: 1.5rem; }
+
+  .lista-situacoes { gap: 1.75rem; }
+
+  .quem {
+    grid-template-columns: 240px 1fr;
+    gap: 2.5rem;
+  }
+
+  .rodape {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
